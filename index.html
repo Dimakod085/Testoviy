@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Next 2025 — Конференция для цифровых лидеров</title>
+  <style>
+    :root {
+      --ink: #111b2e;
+      --blue: #315df5;
+      --lime: #c7ff6b;
+      --cream: #f5f3ea;
+      --line: #d8d7cf;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: var(--cream);
+    }
+
+    .shell { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
+
+    header {
+      height: 82px;
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid rgba(17,27,46,.12);
+    }
+    nav { display: flex; width: 100%; align-items: center; justify-content: space-between; }
+    .brand { font-size: 25px; font-weight: 900; letter-spacing: -1.5px; text-decoration: none; color: var(--ink); }
+    .brand span { color: var(--blue); }
+    .nav-links { display: flex; gap: 28px; align-items: center; }
+    .nav-links a { color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 700; }
+    .nav-links .ticket { background: var(--ink); color: white; padding: 13px 18px; border-radius: 4px; }
+
+    .hero {
+      min-height: 550px;
+      display: grid;
+      grid-template-columns: 1.12fr .88fr;
+      align-items: center;
+      gap: 40px;
+      padding: 70px 0 62px;
+    }
+    .eyebrow { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 38px; height: 3px; background: var(--blue); }
+    h1 { margin: 22px 0 18px; font-size: clamp(64px, 8vw, 104px); line-height: .82; letter-spacing: -7px; }
+    h1 i { color: var(--blue); font-style: normal; }
+    .hero-copy { max-width: 560px; font-size: 20px; line-height: 1.5; }
+    .hero-actions { display: flex; gap: 12px; margin-top: 32px; }
+    .btn { border: 0; border-radius: 4px; padding: 16px 21px; font-weight: 800; text-decoration: none; color: var(--ink); background: var(--lime); }
+    .btn.secondary { background: transparent; border: 1px solid var(--ink); }
+
+    .poster { position: relative; height: 430px; background: var(--blue); border-radius: 10px; overflow: hidden; }
+    .poster-grid { position: absolute; inset: 0; opacity: .12; background-image: linear-gradient(white 1px, transparent 1px), linear-gradient(90deg, white 1px, transparent 1px); background-size: 38px 38px; }
+    .poster .year { position: absolute; right: 22px; bottom: 18px; color: white; font-size: 72px; line-height: 1; font-weight: 900; letter-spacing: -5px; }
+    .poster .label { position: absolute; left: 24px; top: 22px; color: white; width: 190px; font-size: 13px; font-weight: 800; line-height: 1.5; }
+    .orb { position: absolute; width: 250px; height: 250px; border-radius: 50%; background: var(--lime); left: 58%; top: 46%; transform: translate(-50%, -50%); box-shadow: 0 0 0 18px rgba(199,255,107,.12); }
+    .orb::after { content: ""; position: absolute; width: 54px; height: 54px; border: 10px solid var(--ink); border-radius: 50%; right: 20px; top: 28px; }
+
+    .facts { background: var(--ink); color: white; }
+    .facts-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
+    .fact { padding: 32px 34px; border-right: 1px solid rgba(255,255,255,.16); }
+    .fact:last-child { border-right: 0; }
+    .fact small { display: block; color: var(--lime); text-transform: uppercase; letter-spacing: 1.2px; font-weight: 800; margin-bottom: 8px; }
+    .fact strong { font-size: 21px; }
+
+    section { padding: 88px 0; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; margin-bottom: 34px; }
+    h2 { font-size: 52px; margin: 8px 0 0; letter-spacing: -3px; }
+
+    .speakers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .speaker { border: 1px solid var(--line); background: #faf9f4; }
+    .portrait { height: 280px; position: relative; overflow: hidden; }
+    .portrait.one { background: #f09a67; }
+    .portrait.two { background: #83a2ff; }
+    .portrait.three { background: #aab55c; }
+    .portrait::before { content: ""; position: absolute; width: 180px; height: 210px; border-radius: 90px 90px 20px 20px; background: #28344d; left: 50%; bottom: -38px; transform: translateX(-50%); }
+    .portrait::after { content: ""; position: absolute; width: 108px; height: 108px; border-radius: 50%; background: #edc0a1; left: 50%; top: 34px; transform: translateX(-50%); box-shadow: 0 -24px 0 -5px #202b40; }
+    .speaker-info { padding: 21px; }
+    .speaker-info h3 { font-size: 21px; margin: 0 0 6px; }
+    .speaker-info p { margin: 0; color: #687083; font-size: 14px; }
+
+    .schedule { background: #e9edf8; }
+    .schedule-list { border-top: 1px solid var(--ink); }
+    .talk { display: grid; grid-template-columns: 120px 1fr auto; align-items: center; gap: 20px; min-height: 96px; border-bottom: 1px solid rgba(17,27,46,.25); }
+    .talk time { font-size: 21px; font-weight: 900; }
+    .talk h3 { margin: 0 0 5px; font-size: 21px; }
+    .talk p { margin: 0; color: #687083; }
+    .tag { border: 1px solid var(--ink); border-radius: 30px; padding: 8px 12px; font-size: 12px; font-weight: 800; }
+
+    footer { background: var(--ink); color: white; padding: 52px 0; }
+    .footer-grid { display: flex; justify-content: space-between; align-items: center; }
+    footer .brand { color: white; }
+    footer p { color: #adb5c4; }
+
+    @media (max-width: 800px) {
+      .nav-links a:not(.ticket) { display: none; }
+      .hero { grid-template-columns: 1fr; padding-top: 48px; }
+      h1 { font-size: 68px; }
+      .poster { height: 340px; }
+      .facts-grid, .speakers { grid-template-columns: 1fr; }
+      .fact { border-right: 0; border-bottom: 1px solid rgba(255,255,255,.16); }
+      .talk { grid-template-columns: 85px 1fr; padding: 18px 0; }
+      .tag { display: none; }
+      h2 { font-size: 42px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="shell">
+      <a class="brand" href="#">NEXT<span>/25</span></a>
+      <div class="nav-links">
+        <a href="#speakers">Спикеры</a>
+        <a href="#schedule">Программа</a>
+        <a href="#place">Место</a>
+        <a class="ticket" href="#tickets">Купить билет</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="shell hero">
+      <div>
+        <div class="eyebrow">Москва · 18–19 сентября</div>
+        <h1>Думай.<br><i>Меняй.</i><br>Действуй.</h1>
+        <p class="hero-copy">Два дня о технологиях, лидерах и будущем бизнеса. Практические идеи от людей, которые создают изменения.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#tickets">Получить билет</a>
+          <a class="btn secondary" href="#schedule">Смотреть программу</a>
+        </div>
+      </div>
+      <div class="poster" aria-label="Абстрактная иллюстрация конференции">
+        <div class="poster-grid"></div>
+        <div class="label">КОНФЕРЕНЦИЯ ДЛЯ ЦИФРОВЫХ ЛИДЕРОВ</div>
+        <div class="orb"></div>
+        <div class="year">25</div>
+      </div>
+    </div>
+
+    <div class="facts" id="place">
+      <div class="shell facts-grid">
+        <div class="fact"><small>Когда</small><strong>18–19 сентября 2025</strong></div>
+        <div class="fact"><small>Где</small><strong>Новая Олимпийская деревня</strong></div>
+        <div class="fact"><small>Участники</small><strong>Более 1 500 лидеров</strong></div>
+      </div>
+    </div>
+
+    <section id="speakers">
+      <div class="shell">
+        <div class="section-head">
+          <div><div class="eyebrow">Эксперты</div><h2>Говорят участники рынка</h2></div>
+        </div>
+        <div class="speakers">
+          <article class="speaker"><div class="portrait one"></div><div class="speaker-info"><h3>Анна Волкова</h3><p>CEO, ARTA Labs</p></div></article>
+          <article class="speaker"><div class="portrait two"></div><div class="speaker-info"><h3>Игорь Соколов</h3><p>Технологический директор, Morrow</p></div></article>
+          <article class="speaker"><div class="portrait three"></div><div class="speaker-info"><h3>Мария Лебедева</h3><p>Основательница, Common Future</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="schedule" id="schedule">
+      <div class="shell">
+        <div class="section-head">
+          <div><div class="eyebrow">Первый день</div><h2>Программа конференции</h2></div>
+        </div>
+        <div class="schedule-list">
+          <div class="talk"><time>10:00</time><div><h3>Новый язык лидерства</h3><p>Анна Волкова · Главная сцена</p></div><span class="tag">Ключевой доклад</span></div>
+          <div class="talk"><time>11:30</time><div><h3>ИИ без хайпа: от идеи к прибыли</h3><p>Игорь Соколов · Сцена технологий</p></div><span class="tag">Технологии</span></div>
+          <div class="talk"><time>14:00</time><div><h3>Компании, которые меняют правила игры</h3><p>Мария Лебедева · Главная сцена</p></div><span class="tag">Бизнес</span></div>
+          <div class="talk"><time>16:30</time><div><h3>Нетворкинг NEXT</h3><p>Все участники · Атриум</p></div><span class="tag">Нетворкинг</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tickets">
+      <div class="shell" style="text-align:center">
+        <div class="eyebrow" style="justify-content:center">Раннее бронирование</div>
+        <h2 style="margin-bottom:18px">Лидеры встречаются здесь</h2>
+        <p style="font-size:18px">Билет на оба дня — 12 900 ₽</p>
+        <a class="btn" href="mailto:hello@next25.ru">Забронировать место</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell footer-grid">
+      <a class="brand" href="#">NEXT<span>/25</span></a>
+      <p>hello@next25.ru · Москва, 2025</p>
+    </div>
+  </footer>
+</body>
+</html>
