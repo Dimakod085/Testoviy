@@ -97,6 +97,24 @@
     footer .brand { color: white; }
     footer p { color: #adb5c4; }
 
+    .has-scroll-reveal .scroll-reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .has-scroll-reveal .scroll-reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .has-scroll-reveal .scroll-reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+
     @media (max-width: 800px) {
       .nav-links a:not(.ticket) { display: none; }
       .hero { grid-template-columns: 1fr; padding-top: 48px; }
@@ -193,5 +211,27 @@
       <p>hello@next25.ru · Москва, 2025</p>
     </div>
   </footer>
+  <script>
+    const revealElements = document.querySelectorAll(
+      ".hero > *, .fact, .section-head, .speaker, .talk, #tickets .shell > *, .footer-grid > *"
+    );
+
+    if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.documentElement.classList.add("has-scroll-reveal");
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      revealElements.forEach(element => {
+        element.classList.add("scroll-reveal");
+        revealObserver.observe(element);
+      });
+    }
+  </script>
 </body>
 </html>
